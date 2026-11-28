@@ -127,7 +127,11 @@ fi
 echo ''
 echo 'Pushing system closure to ventara-attic cache'
 if command -v attic &>/dev/null; then
-  if attic push ventara /nix/var/nix/profiles/system; then
+  # The agent VM's store image (~500 MiB) only repacks paths already in the
+  # closure, so it is left out.
+  if nix path-info -r /nix/var/nix/profiles/system |
+    grep -v -- '-microvm-store-disk\.' |
+    attic push --stdin --no-closure ventara; then
     echo "  ✓ ventara-attic push succeeded"
   else
     echo "  ✗ warning: attic push failed (continuing)" >&2
