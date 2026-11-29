@@ -5,25 +5,17 @@
   ...
 }: {
   options.desktop.fileManagers = {
-    enable = lib.mkEnableOption "GUI file manager (Thunar)";
+    enable = lib.mkEnableOption "GUI file manager (COSMIC Files)";
   };
 
   config = lib.mkIf (config.desktop.enable && config.desktop.fileManagers.enable) {
-    programs.thunar = {
-      enable = true;
-      plugins = with pkgs; [
-        # keep-sorted start
-        thunar-archive-plugin
-        thunar-volman
-        # keep-sorted end
-      ];
-    };
-
     environment.systemPackages = with pkgs; [
-      file-roller # archive backend for thunar-archive-plugin ("Extract Here" / "Create Archive")
+      cosmic-files # file manager (Rust/iced, from COSMIC)
+
+      file-roller # archive manager (opens .zip/.tar/.7z outside the file manager)
       unrar # RAR5 extraction for file-roller
 
-      # Thumbnail/preview generators for tumbler
+      # Thumbnail/preview generators (freedesktop .thumbnailer files)
       ffmpegthumbnailer # video thumbnails
       poppler-utils # PDF thumbnails (pdftoppm)
       libgsf # ODF/MS Office thumbnails
@@ -41,6 +33,7 @@
       gst_all_1.gst-libav
     ];
 
-    services.tumbler.enable = true;
+    # Folders opened from other apps ("show in folder", xdg-open on a dir).
+    xdg.mime.defaultApplications."inode/directory" = "com.system76.CosmicFiles.desktop";
   };
 }

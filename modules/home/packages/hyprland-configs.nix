@@ -194,12 +194,12 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    # Polkit authentication agent: without one, privileged actions (Thunar
-    # mounting internal drives, admin:// in gvfs, pkexec, systemctl on system
-    # units) fail silently. cmd-polkit-agent registers with polkit and hands
-    # each prompt to rofi (rofiPolkitPrompt above), so it inherits the rofi
-    # theme like pinentry-rofi does. -s queues concurrent requests instead of
-    # stacking rofi windows.
+    # Polkit authentication agent: without one, privileged actions (the file
+    # manager mounting internal drives, admin:// in gvfs, pkexec, systemctl on
+    # system units) fail silently. cmd-polkit-agent registers with polkit and
+    # hands each prompt to rofi (rofiPolkitPrompt above), so it inherits the
+    # rofi theme like pinentry-rofi does. -s queues concurrent requests instead
+    # of stacking rofi windows.
     #
     # BACKUP -- to go back to the Qt dialog, delete this unit and set
     # services.hyprpolkitagent.enable = true. Only one agent may register per

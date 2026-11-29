@@ -182,7 +182,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("helium"))
 
 -- File manager
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("cosmic-files"))
 
 -- Wallpaper
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("next-wallpaper"))
