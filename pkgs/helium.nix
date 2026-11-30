@@ -36,6 +36,7 @@
   systemd,
   vulkan-loader,
   wayland,
+  widevine-cdm,
   commandLineArgs ? "",
 }:
 # Prebuilt upstream tarball, patched with autoPatchelf. Bump = version + hash
@@ -107,6 +108,15 @@ in {
 
     mkdir -p $out/opt/helium $out/bin
     cp -r . $out/opt/helium
+
+    # Helium compiles in Widevine support (enable_widevine=true, and its
+    # component updater allowlists the WidevineCdm component id) but ships no
+    # CDM blob, because Google will not license one to the fork — so DRM
+    # sites fail out of the box. Chromium's bundled-CDM path scans the app
+    # dir at startup: link the nixpkgs CDM (unfree) in, the same idiom as
+    # nixpkgs' vivaldi. Check after a full restart: helium://components must
+    # list WidevineCdm; https://bitmovin.com/demos/drm/ must show EME support.
+    ln -s ${widevine-cdm}/share/google/chrome/WidevineCdm $out/opt/helium/WidevineCdm
 
     makeWrapper $out/opt/helium/helium $out/bin/helium \
       --set CHROME_WRAPPER $out/bin/helium \
